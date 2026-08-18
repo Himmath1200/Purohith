@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🙏🙏 Vedamoolam Pramanam 🙏🙏 - Hindu Ceremonies &amp; Rituals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        body.splash-active {
+            overflow: hidden;
+        }
+
+        /* Opening splash screen */
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a0f08;
+            cursor: pointer;
+            transition: opacity 0.9s ease;
+        }
+
+        #splashScreen.splash-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+        }
+
+        .splash-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(20,10,5,0.35) 0%, rgba(20,10,5,0.55) 60%, rgba(20,10,5,0.85) 100%);
+        }
+
+        .splash-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            animation: fadeInUp 1s ease both;
+        }
+
+        .splash-content .hero-symbol {
+            margin-bottom: 10px;
+        }
+
+        /* Circular loading spinner: a golden ring rotates around the sacred emblem
+           while the page loads (i.e. for the duration the splash screen is shown) */
+        .loading-ring-wrap {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-ring-wrap img {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 14px rgba(0,0,0,0.5));
+        }
+
+        .loading-ring-wrap::before,
+        .loading-ring-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid transparent;
+        }
+
+        .loading-ring-wrap::before {
+            border-top-color: #FFD700;
+            border-right-color: #FFD700;
+            animation: spinRing 1.4s linear infinite;
+        }
+
+        .loading-ring-wrap::after {
+            inset: 10px;
+            border-bottom-color: rgba(255, 215, 0, 0.55);
+            border-left-color: rgba(255, 215, 0, 0.55);
+            animation: spinRing 1.8s linear infinite reverse;
+        }
+
+        @keyframes spinRing {
+            to { transform: rotate(360deg); }
+        }
+
+        .splash-content h1 {
+            font-size: 46px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 18px rgba(0,0,0,0.5);
+        }
+
+        .splash-content p {
+            margin-top: 10px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .splash-hint {
+            position: absolute;
+            bottom: 36px;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            font-size: 13px;
+            opacity: 0.75;
+            animation: splashPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes splashPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.9; }
+        }
+
+        /* Sticky header wrapper (navbar + thoranam stay pinned together) */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: padding 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Thoranam (marigold & mango-leaf garland) strip below the navbar */
+        .thoranam {
+            height: 74px;
+            background-color: #fff8ef;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0,14 Q50,55 100,14' fill='none' stroke='%23E8A33D' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='26' r='6' fill='%23F5B942'/%3E%3Ccircle cx='20' cy='26' r='2.5' fill='%23C9861E'/%3E%3Ccircle cx='38' cy='42' r='6' fill='%23F7C25E'/%3E%3Ccircle cx='38' cy='42' r='2.5' fill='%23C9861E'/%3E%3Ccircle cx='62' cy='42' r='6' fill='%23F5B942'/%3E%3Ccircle cx='62' cy='42' r='2.5' fill='%23C9861E'/%3E%3Ccircle cx='80' cy='26' r='6' fill='%23F7C25E'/%3E%3Ccircle cx='80' cy='26' r='2.5' fill='%23C9861E'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23F5B942'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%23C9861E'/%3E%3Cdefs%3E%3Cg id='bunch'%3E%3Cg transform='rotate(-35)'%3E%3Cellipse cx='0' cy='14' rx='4' ry='14' fill='%232E7D32'/%3E%3C/g%3E%3Cg transform='rotate(-15)'%3E%3Cellipse cx='0' cy='15' rx='4.2' ry='16' fill='%2343A047'/%3E%3C/g%3E%3Cellipse cx='0' cy='16' rx='4.5' ry='17' fill='%232E7D32'/%3E%3Cg transform='rotate(15)'%3E%3Cellipse cx='0' cy='15' rx='4.2' ry='16' fill='%2343A047'/%3E%3C/g%3E%3Cg transform='rotate(35)'%3E%3Cellipse cx='0' cy='14' rx='4' ry='14' fill='%232E7D32'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='4.5' fill='%23C9861E'/%3E%3Cline x1='0' y1='2' x2='0' y2='32' stroke='%238B4513' stroke-width='1.5'/%3E%3Cellipse cx='0' cy='38' rx='5' ry='8' fill='%23D9436E'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23bunch' xlink:href='%23bunch' transform='translate(0,14)'/%3E%3Cuse href='%23bunch' xlink:href='%23bunch' transform='translate(100,14)'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: top center;
+            background-size: 90px 90px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .navbar-brand span:first-child {
+            font-size: 26px;
+        }
+
+        .navbar-logo-img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .navbar-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .navbar-menu a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-menu a:hover::after {
+            width: 100%;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .lang-selector {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: white;
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+            padding-right: 32px;
+            transition: background 0.3s;
+        }
+
+        .lang-selector:hover {
+            background-color: rgba(255,255,255,0.25);
+        }
+
+        .lang-selector option {
+            color: #333;
+            background: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(217,125,62,0.55) 0%, rgba(74,35,21,0.72) 100%), url('images/hero-bg.jpg') center 35%/cover no-repeat;
+            color: white;
+            padding: 110px 40px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            filter: blur(4px);
+            animation: floatBlob 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero-blob.b1 { width: 220px; height: 220px; top: -60px; left: -60px; animation-delay: 0s; }
+        .hero-blob.b2 { width: 160px; height: 160px; bottom: -40px; right: 5%; animation-delay: 1.5s; }
+        .hero-blob.b3 { width: 100px; height: 100px; top: 20%; right: 15%; animation-delay: 3s; }
+        .hero-blob.b4 { width: 90px; height: 90px; bottom: 15%; left: 10%; animation-delay: 2s; }
+
+        @keyframes floatBlob {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-24px) scale(1.08); }
+        }
+
+        /* Floating ritual icons: rise bottom-to-top across the ENTIRE page (fixed to viewport),
+           visible on every section and every page, not just the hero heading */
+        .floating-icons {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        .float-icon {
+            position: absolute;
+            bottom: -18%;
+            width: 44px;
+            height: auto;
+            opacity: 0;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+            animation-name: floatUp;
+            animation-duration: 22s;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -18%; opacity: 0; transform: scale(0.85) rotate(-4deg); }
+            8% { opacity: 0.32; }
+            50% { transform: scale(1) rotate(3deg); }
+            90% { opacity: 0.32; }
+            100% { bottom: 115%; opacity: 0; transform: scale(0.9) rotate(-3deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            font-size: 16px;
+            text-align: center;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #D97D3E;
+            margin: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+            background: #fff8f2;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            margin: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-3px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 90px 40px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            color: #4A235A;
+            margin-bottom: 16px;
+        }
+
+        .section-underline {
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #D97D3E, #f5deb3);
+            border-radius: 4px;
+            margin: 0 auto 60px;
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Highlights Section: prominent, always-visible trust quotes */
+        .highlights-section {
+            background: linear-gradient(135deg, #4A235A 0%, #6c2f7a 100%);
+            padding: 70px 40px;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 26px;
+        }
+
+        .highlight-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 14px;
+            padding: 32px 24px;
+            text-align: center;
+            backdrop-filter: blur(2px);
+            transition: transform 0.35s, background 0.35s;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.14);
+        }
+
+        .highlight-icon {
+            font-size: 34px;
+            margin-bottom: 14px;
+        }
+
+        .highlight-text {
+            color: white;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: #faf8f3;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            position: relative;
+            background: white;
+            padding: 26px 16px;
+            border-radius: 12px;
+            border: 1px solid #E8D4C0;
+            text-align: center;
+            transition: all 0.35s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 36px rgba(217, 125, 62, 0.18);
+            border-color: #D97D3E;
+        }
+
+        /* Cards that have a real photo gallery get a distinct border */
+        .service-card.has-gallery {
+            border: 2px solid #D97D3E;
+        }
+
+        .service-icon-wrap {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FDEEDD, #FCE0C0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 28px;
+            transition: transform 0.35s;
+        }
+
+        .service-card:hover .service-icon-wrap {
+            transform: scale(1.12) rotate(-6deg);
+        }
+
+        .service-card h3 {
+            font-size: 16px;
+            color: #4A235A;
+            margin-bottom: 0;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* Contact info grid (compact contact card row shown directly on the home page) */
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Purohit profile photo shown at the top of the Contact page */
+        .purohit-profile {
+            text-align: center;
+        }
+
+        .purohit-profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            display: block;
+            margin: 0 auto;
+            border: 5px solid #D97D3E;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+        }
+
+        .purohit-profile-name {
+            margin-top: 14px;
+            font-size: 19px;
+            font-weight: 700;
+            color: #4A235A;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            font-size: 30px;
+            min-width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #FDEEDD, #FCE0C0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-text h4 {
+            font-size: 18px;
+            color: #4A235A;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .contact-text p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #faf8f3;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #4A235A;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 16px;
+            border: 1px solid #E8D4C0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #D97D3E;
+            box-shadow: 0 0 0 3px rgba(217, 125, 62, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            background: linear-gradient(135deg, #D97D3E 0%, #A0522D 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(217, 125, 62, 0.35);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            color: white;
+            padding: 44px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #D97D3E 0%, #A0522D 100%);
+            height: 400px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            gap: 16px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+        }
+
+        .about-image span:first-child {
+            font-size: 64px;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            color: #4A235A;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .qualifications {
+            background: #faf8f3;
+            padding: 24px;
+            border-radius: 10px;
+            margin-top: 24px;
+        }
+
+        .qualifications h3 {
+            font-size: 18px;
+            color: #4A235A;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .qualifications ul {
+            list-style: none;
+        }
+
+        .qualifications li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 15px;
+        }
+
+        .qualifications li:before {
+            content: "\2713";
+            color: #D97D3E;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #faf8f3 0%, #f5deb3 100%);
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.35s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #D97D3E;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Page Hide/Show */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Floating buttons */
+        .floating-stack {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 999;
+        }
+
+        .floating-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .floating-btn:hover {
+            transform: translateY(-4px) scale(1.08);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .scrolltop-btn {
+            background: linear-gradient(135deg, #D97D3E 0%, #A0522D 100%);
+            color: white;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+        }
+
+        .scrolltop-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 20px;
+            }
+
+            .float-icon {
+                width: 30px;
+            }
+
+            .splash-content h1 {
+                font-size: 32px;
+            }
+
+            .navbar-menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+                flex-direction: column;
+                gap: 0;
+                padding: 20px;
+            }
+
+            .navbar-menu.active {
+                display: flex;
+            }
+
+            .navbar-menu a {
+                padding: 12px 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding: 60px 20px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .thoranam {
+                height: 46px;
+                background-size: 56px 56px;
+            }
+
+            .section {
+                padding: 50px 20px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services-grid {
+                gap: 20px;
+            }
+
+            .navbar-brand {
+                font-size: 20px;
+            }
+
+            .lang-selector {
+                font-size: 11px;
+                padding: 7px 26px 7px 10px;
+            }
+
+            .floating-stack {
+                right: 16px;
+                bottom: 16px;
+            }
+
+            .floating-btn {
+                width: 46px;
+                height: 46px;
+                font-size: 20px;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Service photo gallery modal (lightbox) */
+        .gallery-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 4000;
+            background: rgba(20,10,5,0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gallery-modal {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 92vw;
+            transform: scale(0.82) translateY(20px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+        }
+
+        .gallery-modal-overlay.active .gallery-modal {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-modal-title {
+            color: white;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .gallery-modal-imgwrap {
+            position: relative;
+            border: 6px solid #D97D3E;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #1a0f08;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+            max-width: 82vw;
+            max-height: 58vh;
+            display: flex;
+        }
+
+        .gallery-modal-imgwrap img {
+            display: block;
+            max-width: 82vw;
+            max-height: 58vh;
+            width: auto;
+            height: auto;
+            animation: galleryImgIn 0.45s ease;
+        }
+
+        @keyframes galleryImgIn {
+            from { opacity: 0; transform: scale(1.05); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .gallery-modal-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 18px;
+        }
+
+        .gallery-nav-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .gallery-nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        .gallery-counter {
+            color: white;
+            font-size: 14px;
+            opacity: 0.85;
+            min-width: 54px;
+            text-align: center;
+        }
+
+        .gallery-modal-close {
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            background: linear-gradient(135deg, #D97D3E 0%, #A0522D 100%);
+            border: 3px solid white;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+            transition: transform 0.25s;
+            z-index: 2;
+        }
+
+        .gallery-modal-close:hover {
+            transform: scale(1.12) rotate(90deg);
+        }
+
+        .gallery-modal-book-btn {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-modal-imgwrap {
+                max-width: 90vw;
+                max-height: 50vh;
+            }
+            .gallery-modal-imgwrap img {
+                max-width: 90vw;
+                max-height: 50vh;
+            }
+            .gallery-modal-close {
+                top: -14px;
+                right: 0;
+            }
+        }
+    </style>
+</head>
+<body class="splash-active">
+    <!-- Opening splash screen -->
+    <div id="splashScreen">
+        <img class="splash-bg" src="images/splash-hero.jpg" alt="Lord Venkateswara">
+        <div class="splash-overlay"></div>
+        <div class="splash-content">
+            <div class="loading-ring-wrap">
+                <img src="images/loading-icon.png" alt="Loading">
+            </div>
+            <h1 data-i18n="nav.brand">🙏🙏 Vedamoolam Pramanam 🙏🙏</h1>
+            <p>Authentic Hindu Ceremonies &amp; Rituals</p>
+        </div>
+        <div class="splash-hint">Tap anywhere to enter</div>
+    </div>
+
+    <!-- Sticky header: navbar + thoranam stay pinned together while scrolling -->
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar" id="navbar">
+            <a href="#" class="navbar-brand" onclick="showPage('home')"><img src="images/navbar-logo.png" alt="" class="navbar-logo-img"><span data-i18n="nav.brand">🙏🙏 Vedamoolam Pramanam 🙏🙏</span></a>
+            <div class="navbar-menu" id="navMenu">
+                <a href="#" onclick="showPage('home')" data-i18n="nav.home">Home</a>
+                <a href="#" onclick="showPage('services')" data-i18n="nav.services">Services</a>
+                <a href="#" onclick="showPage('contact')" data-i18n="nav.contact">Contact</a>
+            </div>
+            <div class="navbar-right">
+                <select class="lang-selector" id="langSelect" onchange="changeLanguage(this.value)" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+                    <option value="te">&#3108;&#3086;&#3122;&#3137;&#3095;&#3137;</option>
+                    <option value="ta">&#2980;&#2990;&#3007;&#2996;&#3021;</option>
+                    <option value="kn">&#3221;&#3277;&#3240;&#3221;</option>
+                </select>
+                <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+            </div>
+        </nav>
+        <div class="thoranam" aria-hidden="true"></div>
+    </header>
+
+    <!-- Floating ritual icons: fixed to the viewport so they drift over the ENTIRE site
+         (every section, every page) instead of being confined to the hero heading -->
+    <div class="floating-icons" aria-hidden="true">
+        <img src="images/icons/homam.png" class="float-icon" style="left:62%; animation-delay:-3s; animation-duration:19s;" alt="">
+        <img src="images/icons/shivling-b.png" class="float-icon" style="left:8%; animation-delay:-16s; animation-duration:24s;" alt="">
+        <img src="images/icons/kalasham.png" class="float-icon" style="left:88%; animation-delay:-9s; animation-duration:21s;" alt="">
+        <img src="images/icons/puja-thali.png" class="float-icon" style="left:31%; animation-delay:-1s; animation-duration:26s;" alt="">
+        <img src="images/icons/shankha.png" class="float-icon" style="left:76%; animation-delay:-20s; animation-duration:18s;" alt="">
+        <img src="images/icons/hanging-diya.png" class="float-icon" style="left:18%; animation-delay:-6s; animation-duration:23s;" alt="">
+        <img src="images/icons/kalava-thread.png" class="float-icon" style="left:50%; animation-delay:-13s; animation-duration:20s;" alt="">
+        <img src="images/icons/diya-bowl.png" class="float-icon" style="left:95%; animation-delay:-11s; animation-duration:22s;" alt="">
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-blob b1"></div>
+            <div class="hero-blob b2"></div>
+            <div class="hero-blob b3"></div>
+            <div class="hero-blob b4"></div>
+            <div class="hero-content">
+                <h1 data-i18n="hero.title">PuroHitam</h1>
+                <p data-i18n="hero.subtitle">Authentic Hindu Ceremonies &amp; Rituals for Your Home</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('services')" data-i18n="hero.btnServices">View Services</button>
+                    <button class="btn btn-secondary" onclick="showPage('contact')" data-i18n="hero.btnBook">Book Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights Section: important trust facts, prominent on every visit, follows selected language -->
+        <section class="highlights-section">
+            <div class="container">
+                <h2 class="section-title reveal" style="color: white;" data-i18n="highlight.sectionTitle">Why Families Trust Us</h2>
+                <div class="section-underline reveal"></div>
+                <div class="highlights-grid">
+                    <div class="highlight-card reveal">
+                        <div class="highlight-icon">&#x1F465;</div>
+                        <p class="highlight-text" data-i18n="highlight.team">We also have a dedicated team of 15 members working with us</p>
+                    </div>
+                    <div class="highlight-card reveal">
+                        <div class="highlight-icon">&#x1F389;</div>
+                        <p class="highlight-text" data-i18n="highlight.events">And so far we have successfully conducted 10,000+ events</p>
+                    </div>
+                    <div class="highlight-card reveal">
+                        <div class="highlight-icon">&#x1F3C6;</div>
+                        <p class="highlight-text" data-i18n="highlight.experience">And 25 years of trusted experience</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview Section -->
+        <section class="section services-section">
+            <div class="container">
+                <h2 class="section-title reveal" data-i18n="home.servicesTitle">Our Services &amp; Ceremonies</h2>
+                <div class="section-underline reveal"></div>
+                <div class="services-grid">
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F3F7;&#xFE0F;</span></div><h3 data-i18n="svc.namakaranam">నామకరణం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1FAA2;</span></div><h3 data-i18n="svc.upanayanam2">ఉపనయనం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F48D;</span></div><h3 data-i18n="svc.vivaham2">వివాహం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F3E0;</span></div><h3 data-i18n="svc.grihapravesham2">గృహప్రవేశం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F418;</span></div><h3 data-i18n="svc.ganapatihomam">గణపతి హోమం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F382;</span></div><h3 data-i18n="svc.shashtipoorthi">షష్టిపూర్తి</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F6D5;</span></div><h3 data-i18n="svc.satyanarayanavratam">శ్రీ సత్యనారాయణ స్వామి వ్రతం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F338;</span></div><h3 data-i18n="svc.varalakshmipooja">వరలక్ష్మీ పూజ</h3></div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="showPage('services')" data-i18n="home.viewAll">View All Services</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Info Section: contact details visible directly on the home page -->
+        <section class="section contact-section">
+            <div class="container">
+                <h2 class="section-title reveal" data-i18n="contact.title">Get In Touch</h2>
+                <div class="section-underline reveal"></div>
+                <div class="contact-info-grid">
+                    <div class="contact-item reveal">
+                        <div class="contact-icon">&#x1F4DE;</div>
+                        <div class="contact-text">
+                            <h4 data-i18n="contact.phoneLabel">Phone</h4>
+                            <p>+91 81231 65890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal">
+                        <div class="contact-icon">&#x1F4AC;</div>
+                        <div class="contact-text">
+                            <h4 data-i18n="contact.whatsappLabel">WhatsApp</h4>
+                            <p data-i18n="contact.whatsappVal">Quick booking &amp; inquiries</p>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal">
+                        <div class="contact-icon">&#x1F4CD;</div>
+                        <div class="contact-text">
+                            <h4 data-i18n="contact.areaLabel">Service Area</h4>
+                            <p data-i18n="contact.areaVal">Chennai &amp; suburbs (all areas)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item reveal">
+                        <div class="contact-icon">&#x1F550;</div>
+                        <div class="contact-text">
+                            <h4 data-i18n="contact.hoursLabel">Available Hours</h4>
+                            <p data-i18n="contact.hoursVal">6 AM - 10 PM Daily</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 36px;">
+                    <button class="btn btn-primary reveal" onclick="showPage('contact')" data-i18n="home.ctaBtn">Get in Touch</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section" style="background: linear-gradient(135deg, #D97D3E 0%, #A0522D 100%); color: white; text-align: center;">
+            <h2 class="reveal" style="font-size: 42px; margin-bottom: 20px; font-weight: 700;" data-i18n="home.ctaTitle">Ready to Book Your Ceremony?</h2>
+            <p class="reveal" style="font-size: 18px; margin-bottom: 30px;" data-i18n="home.ctaSubtitle">Contact us today for a seamless ceremony experience</p>
+            <button class="btn btn-primary reveal" onclick="showPage('contact')" data-i18n="home.ctaBtn">Get in Touch</button>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <section class="section" style="background: linear-gradient(135deg, #D97D3E 0%, #A0522D 100%); color: white; text-align: center; padding: 60px 40px;">
+            <h1 style="font-size: 42px; margin-bottom: 16px; font-weight: 700;" data-i18n="services.pageTitle">Our Services &amp; Ceremonies</h1>
+            <p style="font-size: 18px; opacity: 0.95;" data-i18n="services.pageSubtitle">Detailed information about each ritual we perform</p>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="services-grid">
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F930;</span></div><h3 data-i18n="svc.seemantham">సీమంతం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F476;</span></div><h3 data-i18n="svc.jatakarma">జాతకర్మ</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F3F7;&#xFE0F;</span></div><h3 data-i18n="svc.namakaranam">నామకరణం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F35A;</span></div><h3 data-i18n="svc.annaprasanam">అన్నప్రాసనం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F442;</span></div><h3 data-i18n="svc.karnavedhanam">కర్ణ వేదనం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x2702;&#xFE0F;</span></div><h3 data-i18n="svc.choulam">చౌలం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1FAA2;</span></div><h3 data-i18n="svc.upanayanam2">ఉపనయనం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F393;</span></div><h3 data-i18n="svc.samavartanam">వ్రత సమావర్తనం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F48D;</span></div><h3 data-i18n="svc.vivaham2">వివాహం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F3E0;</span></div><h3 data-i18n="svc.grihapravesham2">గృహప్రవేశం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F525;</span></div><h3 data-i18n="svc.sudarshanahomam">సుదర్శన హోమం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F56F;&#xFE0F;</span></div><h3 data-i18n="svc.shraddhakarmalu">శ్రాద్ధ కర్మలు</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F64F;</span></div><h3 data-i18n="svc.aparakarmalu">అపర కర్మలు</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F4D6;</span></div><h3 data-i18n="svc.vedaparayanam">వేద పారాయణం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1FA94;</span></div><h3 data-i18n="svc.ayushyahomam">ఆయుష్య హోమం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F382;</span></div><h3 data-i18n="svc.shashtipoorthi">షష్టిపూర్తి</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F389;</span></div><h3 data-i18n="svc.bhimarathashanti">భీమరథ శాంతి</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F315;</span></div><h3 data-i18n="svc.sahasrachandradarshanam">సహస్ర చంద్ర దర్శన శాంతి</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F947;</span></div><h3 data-i18n="svc.kanakabhishekam">కనకాభిషేకం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1FA90;</span></div><h3 data-i18n="svc.navagrahahomam">నవగ్రహ హోమం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F418;</span></div><h3 data-i18n="svc.ganapatihomam">గణపతి హోమం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F549;&#xFE0F;</span></div><h3 data-i18n="svc.mrityunjayahomam">మృత్యుంజయ హోమం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F6D5;</span></div><h3 data-i18n="svc.satyanarayanavratam">శ్రీ సత్యనారాయణ స్వామి వ్రతం</h3></div>
+                    <div class="service-card reveal"><div class="service-icon-wrap"><span>&#x1F338;</span></div><h3 data-i18n="svc.varalakshmipooja">వరలక్ష్మీ పూజ</h3></div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="showPage('contact')" data-i18n="label.bookThis">Book This Ceremony</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section class="section about-section">
+            <div class="container">
+                <div class="about-container">
+                    <div class="about-image reveal">
+                        <span>&#x1F64F;</span>
+                        <span data-i18n="about.photoLabel">Professional Purohit Photo</span>
+                    </div>
+                    <div class="about-text reveal">
+                        <h2 data-i18n="about.title">Professional Purohit</h2>
+                        <p data-i18n="about.p1">
+                            With over 15 years of experience in performing Hindu ceremonies and rituals, I have had the privilege of being part of countless family moments. My journey in Vedic traditions began from childhood, following the teachings of my Guru.
+                        </p>
+                        <p data-i18n="about.p2">
+                            I am committed to preserving authentic Hindu customs while making them accessible and meaningful for modern families. Every ceremony I perform is handled with utmost devotion and respect.
+                        </p>
+                        <div class="qualifications">
+                            <h3 data-i18n="about.qualTitle">Qualifications &amp; Expertise</h3>
+                            <ul>
+                                <li data-i18n="about.qual1">Vedic Sanskrit training &amp; Mantra expertise</li>
+                                <li data-i18n="about.qual2">Expert in all major Hindu ceremonies</li>
+                                <li data-i18n="about.qual3">Fluent in Tamil, Telugu, Kannada, and English</li>
+                                <li data-i18n="about.qual4">20+ years family tradition in priesthood</li>
+                                <li data-i18n="about.qual5">Member of Hindu Priest Association</li>
+                                <li data-i18n="about.qual6">Customized ceremonies for all needs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card reveal">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label" data-i18n="about.stat1Label">Ceremonies Performed</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label" data-i18n="about.stat2Label">Years Experience</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number">4.9/5</div>
+                        <div class="stat-label" data-i18n="about.stat3Label">Client Rating</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="section contact-section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="contact.title">Get In Touch</h2>
+                <div class="section-underline"></div>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="purohit-profile reveal">
+                            <img src="images/purohit-photo.jpg" alt="Purohit Profile Photo" class="purohit-profile-img">
+                            <div class="purohit-profile-name" data-i18n="profile.name">శ్రీ వైష్ణవ పురోహిత్ { వాద్యర్ }</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#x1F4DE;</div>
+                            <div class="contact-text">
+                                <h4 data-i18n="contact.phoneLabel">Phone</h4>
+                                <p>+91 81231 65890</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#x1F4AC;</div>
+                            <div class="contact-text">
+                                <h4 data-i18n="contact.whatsappLabel">WhatsApp</h4>
+                                <p data-i18n="contact.whatsappVal">Quick booking &amp; inquiries</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#x1F4CD;</div>
+                            <div class="contact-text">
+                                <h4 data-i18n="contact.areaLabel">Service Area</h4>
+                                <p data-i18n="contact.areaVal">Chennai &amp; suburbs (all areas)</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#x1F550;</div>
+                            <div class="contact-text">
+                                <h4 data-i18n="contact.hoursLabel">Available Hours</h4>
+                                <p data-i18n="contact.hoursVal">6 AM - 10 PM Daily</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#x1F4E7;</div>
+                            <div class="contact-text">
+                                <h4 data-i18n="contact.emailLabel">Email</h4>
+                                <p>info@purohitam.com</p>
+                            </div>
+                        </div>
+
+                        <div class="qualifications reveal">
+                            <h3 data-i18n="contact.detailsTitle">Details to Share With Us</h3>
+                            <ul>
+                                <li data-i18n="contact.detail1">Your full name</li>
+                                <li data-i18n="contact.detail2">Mobile number</li>
+                                <li data-i18n="contact.detail3">Event place / venue</li>
+                                <li data-i18n="contact.detail4">Function / ceremony type</li>
+                                <li data-i18n="contact.detail5">Preferred date</li>
+                                <li data-i18n="contact.detail6">Preferred time</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3 style="font-size: 20px; color: #4A235A; font-weight: 700; margin-bottom: 20px;" data-i18n="form.title">Send us an inquiry</h3>
+                        <div class="form-group">
+                            <label data-i18n="form.name">Your Name *</label>
+                            <input type="text" id="nameInput" data-i18n-placeholder="form.namePh" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form.phone">Mobile Number *</label>
+                            <input type="tel" id="mobileInput" data-i18n-placeholder="form.phonePh" placeholder="Your mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form.place">Place / Venue *</label>
+                            <input type="text" id="placeInput" data-i18n-placeholder="form.placePh" placeholder="Event location or address" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form.function">Function / Ceremony *</label>
+                            <input type="text" id="functionInput" data-i18n-placeholder="form.functionPh" placeholder="e.g., Wedding, Naming Ceremony, House Warming..." required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form.date">Preferred Date *</label>
+                            <input type="date" id="dateInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form.time">Event Time *</label>
+                            <input type="time" id="timeInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="form.message">Message</label>
+                            <textarea id="messageInput" data-i18n-placeholder="form.messagePh" placeholder="Any special requests or questions..."></textarea>
+                        </div>
+                        <button type="button" class="form-submit" onclick="submitInquiry()" data-i18n="form.submit">Send via WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p style="font-weight: 700; margin-bottom: 12px;" data-i18n="footer.copyright">&#169; 2026 PuroHitam</p>
+        <p data-i18n="footer.tagline">Serving Chennai with devotion and authenticity</p>
+        <p style="margin-top: 12px;" data-i18n="footer.rights">All Rights Reserved | Authentic Hindu Ceremonies</p>
+        <div class="footer-bottom">
+            <p data-i18n="footer.bottom">Designed for modern families | Available 24/7 for inquiries</p>
+        </div>
+    </footer>
+
+    <!-- Floating action buttons -->
+    <div class="floating-stack">
+        <a class="floating-btn whatsapp-btn" href="https://wa.me/918123165890" target="_blank" rel="noopener" aria-label="WhatsApp"><span>&#x1F4AC;</span></a>
+        <button class="floating-btn scrolltop-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Scroll to top">&#8593;</button>
+    </div>
+
+    <!-- Service photo gallery modal: opens when a service card with real photos is clicked -->
+    <div class="gallery-modal-overlay" id="galleryModalOverlay" onclick="if(event.target===this) closeServiceGallery()">
+        <div class="gallery-modal">
+            <button class="gallery-modal-close" onclick="closeServiceGallery()" aria-label="Close">&#10005;</button>
+            <div class="gallery-modal-title" id="galleryModalTitle"></div>
+            <div class="gallery-modal-imgwrap">
+                <img id="galleryModalImg" src="" alt="">
+            </div>
+            <div class="gallery-modal-controls">
+                <button class="gallery-nav-btn" onclick="galleryPrev()" aria-label="Previous photo">&#8249;</button>
+                <span class="gallery-counter" id="galleryCounter"></span>
+                <button class="gallery-nav-btn" onclick="galleryNext()" aria-label="Next photo">&#8250;</button>
+            </div>
+            <button class="btn btn-primary gallery-modal-book-btn" onclick="galleryBookNow()" data-i18n="label.bookThis">Book This Ceremony</button>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script>
+        // Opening splash screen: auto-dismiss after a few seconds, or on click/tap
+        (function () {
+            const splash = document.getElementById('splashScreen');
+            if (!splash) return;
+            let dismissed = false;
+            function hideSplash() {
+                if (dismissed) return;
+                dismissed = true;
+                splash.classList.add('splash-hidden');
+                document.body.classList.remove('splash-active');
+                setTimeout(() => { splash.style.display = 'none'; }, 900);
+            }
+            splash.addEventListener('click', hideSplash);
+            setTimeout(hideSplash, 3200);
+        })();
+
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            document.getElementById(pageName).classList.add('active');
+
+            document.getElementById('navMenu').classList.remove('active');
+
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.navbar-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        const BOOKING_WHATSAPP_NUMBER = '918123165890';
+
+        function submitInquiry() {
+            const lang = localStorage.getItem('purohitLang') || 'en';
+            const dict = (window.translations && window.translations[lang]) || (window.translations && window.translations.en) || {};
+            const form = document.querySelector('.contact-form');
+            const inputs = form.querySelectorAll('input[required]');
+            let valid = true;
+            inputs.forEach(input => {
+                if (!input.value) valid = false;
+            });
+            if (!valid) {
+                alert(dict['alert.fillRequired'] || 'Please fill in all required fields marked with *');
+                return;
+            }
+
+            const name = document.getElementById('nameInput').value;
+            const mobile = document.getElementById('mobileInput').value;
+            const place = document.getElementById('placeInput').value;
+            const fn = document.getElementById('functionInput').value;
+            const date = document.getElementById('dateInput').value;
+            const time = document.getElementById('timeInput').value;
+            const message = document.getElementById('messageInput').value;
+
+            const lines = [
+                'New Booking Inquiry - Vedamoolam Pramanam',
+                `Name: ${name}`,
+                `Mobile: ${mobile}`,
+                `Place: ${place}`,
+                `Function: ${fn}`,
+                `Date: ${date}`,
+                `Time: ${time}`
+            ];
+            if (message) lines.push(`Message: ${message}`);
+
+            const waText = encodeURIComponent(lines.join('\n'));
+            window.open(`https://wa.me/${BOOKING_WHATSAPP_NUMBER}?text=${waText}`, '_blank');
+
+            form.querySelectorAll('input, textarea').forEach(el => el.value = '');
+        }
+
+        // Clicking any service card jumps to the Contact page with the
+        // Function field pre-filled, so booking a ceremony is one click away.
+        function bookService(serviceName) {
+            showPage('contact');
+            const functionInput = document.getElementById('functionInput');
+            if (functionInput) functionInput.value = serviceName;
+        }
+
+        // Real ceremony photos, keyed by the card's data-i18n translation key.
+        // Cards listed here open an animated photo gallery instead of jumping
+        // straight to the booking form; every other card keeps the old behavior.
+        const SERVICE_GALLERIES = {
+            'svc.sudarshanahomam': [
+                'images/gallery/sudarshanahomam/1.jpg',
+                'images/gallery/sudarshanahomam/2.jpg',
+                'images/gallery/sudarshanahomam/3.jpg',
+                'images/gallery/sudarshanahomam/4.jpg',
+                'images/gallery/sudarshanahomam/5.jpg',
+                'images/gallery/sudarshanahomam/6.jpg',
+                'images/gallery/sudarshanahomam/7.jpg',
+                'images/gallery/sudarshanahomam/8.jpg',
+                'images/gallery/sudarshanahomam/9.jpg',
+                'images/gallery/sudarshanahomam/10.jpg',
+                'images/gallery/sudarshanahomam/11.jpg',
+                'images/gallery/sudarshanahomam/12.jpg',
+                'images/gallery/sudarshanahomam/13.jpg',
+                'images/gallery/sudarshanahomam/14.jpg',
+                'images/gallery/sudarshanahomam/15.jpg',
+                'images/gallery/sudarshanahomam/16.jpg',
+                'images/gallery/sudarshanahomam/17.jpg',
+                'images/gallery/sudarshanahomam/18.jpg',
+                'images/gallery/sudarshanahomam/19.jpg',
+                'images/gallery/sudarshanahomam/20.jpg',
+                'images/gallery/sudarshanahomam/21.jpg',
+                'images/gallery/sudarshanahomam/22.jpg',
+                'images/gallery/sudarshanahomam/23.jpg',
+                'images/gallery/sudarshanahomam/24.jpg'
+            ],
+            'svc.vivaham2': [
+                'images/gallery/marriage/1.jpg',
+                'images/gallery/marriage/2.jpg',
+                'images/gallery/marriage/3.jpg',
+                'images/gallery/marriage/4.jpg',
+                'images/gallery/marriage/5.jpg',
+                'images/gallery/marriage/6.jpg',
+                'images/gallery/marriage/7.jpg',
+                'images/gallery/marriage/8.jpg',
+                'images/gallery/marriage/9.jpg',
+                'images/gallery/marriage/10.jpg',
+                'images/gallery/marriage/11.jpg',
+                'images/gallery/marriage/12.jpg',
+                'images/gallery/marriage/13.jpg',
+                'images/gallery/marriage/14.jpg',
+                'images/gallery/marriage/15.jpg',
+                'images/gallery/marriage/16.jpg',
+                'images/gallery/marriage/17.jpg',
+                'images/gallery/marriage/18.jpg',
+                'images/gallery/marriage/19.jpg',
+                'images/gallery/marriage/20.jpg',
+                'images/gallery/marriage/21.jpg',
+                'images/gallery/marriage/22.jpg',
+                'images/gallery/marriage/23.jpg',
+                'images/gallery/marriage/24.jpg',
+                'images/gallery/marriage/25.jpg',
+                'images/gallery/marriage/26.jpg',
+                'images/gallery/marriage/27.jpg',
+                'images/gallery/marriage/28.jpg',
+                'images/gallery/marriage/29.jpg',
+                'images/gallery/marriage/30.jpg'
+            ],
+            'svc.upanayanam2': [
+                'images/gallery/upanayanam/1.jpg',
+                'images/gallery/upanayanam/2.jpg',
+                'images/gallery/upanayanam/3.jpg',
+                'images/gallery/upanayanam/4.jpg',
+                'images/gallery/upanayanam/5.jpg',
+                'images/gallery/upanayanam/6.jpg',
+                'images/gallery/upanayanam/7.jpg',
+                'images/gallery/upanayanam/8.jpg',
+                'images/gallery/upanayanam/9.jpg',
+                'images/gallery/upanayanam/10.jpg',
+                'images/gallery/upanayanam/11.jpg',
+                'images/gallery/upanayanam/12.jpg',
+                'images/gallery/upanayanam/13.jpg',
+                'images/gallery/upanayanam/14.jpg',
+                'images/gallery/upanayanam/15.jpg',
+                'images/gallery/upanayanam/16.jpg',
+                'images/gallery/upanayanam/17.jpg',
+                'images/gallery/upanayanam/18.jpg',
+                'images/gallery/upanayanam/19.jpg',
+                'images/gallery/upanayanam/20.jpg',
+                'images/gallery/upanayanam/21.jpg',
+                'images/gallery/upanayanam/22.jpg',
+                'images/gallery/upanayanam/23.jpg',
+                'images/gallery/upanayanam/24.jpg',
+                'images/gallery/upanayanam/25.jpg',
+                'images/gallery/upanayanam/26.jpg',
+                'images/gallery/upanayanam/27.jpg',
+                'images/gallery/upanayanam/28.jpg',
+                'images/gallery/upanayanam/29.jpg',
+                'images/gallery/upanayanam/30.jpg'
+            ],
+            'svc.seemantham': [
+                'images/gallery/seemantham/1.jpg',
+                'images/gallery/seemantham/2.jpg',
+                'images/gallery/seemantham/3.jpg',
+                'images/gallery/seemantham/4.jpg',
+                'images/gallery/seemantham/5.jpg',
+                'images/gallery/seemantham/6.jpg',
+                'images/gallery/seemantham/7.jpg',
+                'images/gallery/seemantham/8.jpg',
+                'images/gallery/seemantham/9.jpg',
+                'images/gallery/seemantham/10.jpg'
+            ],
+            'svc.vedaparayanam': [
+                'images/gallery/vedaparayanam/1.jpg',
+                'images/gallery/vedaparayanam/2.jpg',
+                'images/gallery/vedaparayanam/3.jpg',
+                'images/gallery/vedaparayanam/4.jpg',
+                'images/gallery/vedaparayanam/5.jpg',
+                'images/gallery/vedaparayanam/6.jpg',
+                'images/gallery/vedaparayanam/7.jpg'
+            ],
+            'svc.shashtipoorthi': [
+                'images/gallery/shashtipoorthi/1.jpg',
+                'images/gallery/shashtipoorthi/2.jpg',
+                'images/gallery/shashtipoorthi/3.jpg',
+                'images/gallery/shashtipoorthi/4.jpg',
+                'images/gallery/shashtipoorthi/5.jpg',
+                'images/gallery/shashtipoorthi/6.jpg',
+                'images/gallery/shashtipoorthi/7.jpg',
+                'images/gallery/shashtipoorthi/8.jpg',
+                'images/gallery/shashtipoorthi/9.jpg',
+                'images/gallery/shashtipoorthi/10.jpg',
+                'images/gallery/shashtipoorthi/11.jpg',
+                'images/gallery/shashtipoorthi/12.jpg',
+                'images/gallery/shashtipoorthi/13.jpg',
+                'images/gallery/shashtipoorthi/14.jpg'
+            ],
+            'svc.jatakarma': [
+                'images/gallery/jatakarma/1.jpg',
+                'images/gallery/jatakarma/2.jpg',
+                'images/gallery/jatakarma/3.jpg',
+                'images/gallery/jatakarma/4.jpg',
+                'images/gallery/jatakarma/5.jpg'
+            ],
+            'svc.namakaranam': [
+                'images/gallery/namakaranam/1.jpg',
+                'images/gallery/namakaranam/2.jpg',
+                'images/gallery/namakaranam/3.jpg',
+                'images/gallery/namakaranam/4.jpg',
+                'images/gallery/namakaranam/5.jpg'
+            ],
+            'svc.annaprasanam': [
+                'images/gallery/annaprasanam/1.jpg',
+                'images/gallery/annaprasanam/2.jpg',
+                'images/gallery/annaprasanam/3.jpg',
+                'images/gallery/annaprasanam/4.jpg',
+                'images/gallery/annaprasanam/5.jpg'
+            ],
+            'svc.karnavedhanam': [
+                'images/gallery/karnavedhanam/1.jpg',
+                'images/gallery/karnavedhanam/2.jpg',
+                'images/gallery/karnavedhanam/3.jpg',
+                'images/gallery/karnavedhanam/4.jpg',
+                'images/gallery/karnavedhanam/5.jpg'
+            ],
+            'svc.choulam': [
+                'images/gallery/choulam/1.jpg',
+                'images/gallery/choulam/2.jpg',
+                'images/gallery/choulam/3.jpg',
+                'images/gallery/choulam/4.jpg',
+                'images/gallery/choulam/5.jpg'
+            ],
+            'svc.samavartanam': [
+                'images/gallery/samavartanam/1.jpg',
+                'images/gallery/samavartanam/2.jpg',
+                'images/gallery/samavartanam/3.jpg',
+                'images/gallery/samavartanam/4.jpg',
+                'images/gallery/samavartanam/5.jpg'
+            ],
+            'svc.grihapravesham2': [
+                'images/gallery/grihapravesham/1.jpg',
+                'images/gallery/grihapravesham/2.jpg',
+                'images/gallery/grihapravesham/3.jpg',
+                'images/gallery/grihapravesham/4.jpg',
+                'images/gallery/grihapravesham/5.jpg'
+            ],
+            'svc.shraddhakarmalu': [
+                'images/gallery/shraddhakarmalu/1.jpg',
+                'images/gallery/shraddhakarmalu/2.jpg',
+                'images/gallery/shraddhakarmalu/3.jpg',
+                'images/gallery/shraddhakarmalu/4.jpg',
+                'images/gallery/shraddhakarmalu/5.jpg',
+                'images/gallery/shraddhakarmalu/6.jpg'
+            ],
+            'svc.aparakarmalu': [
+                'images/gallery/aparakarmalu/1.jpg',
+                'images/gallery/aparakarmalu/2.jpg',
+                'images/gallery/aparakarmalu/3.jpg',
+                'images/gallery/aparakarmalu/4.jpg',
+                'images/gallery/aparakarmalu/5.jpg'
+            ],
+            'svc.ayushyahomam': [
+                'images/gallery/ayushyahomam/1.jpg',
+                'images/gallery/ayushyahomam/2.jpg',
+                'images/gallery/ayushyahomam/3.jpg',
+                'images/gallery/ayushyahomam/4.jpg',
+                'images/gallery/ayushyahomam/5.jpg',
+                'images/gallery/ayushyahomam/6.jpg',
+            ],
+            'svc.bhimarathashanti': [
+                'images/gallery/bhimarathashanti/1.jpg',
+                'images/gallery/bhimarathashanti/2.jpg',
+                'images/gallery/bhimarathashanti/3.jpg',
+                'images/gallery/bhimarathashanti/4.jpg',
+                'images/gallery/bhimarathashanti/5.jpg'
+            ],
+            'svc.sahasrachandradarshanam': [
+                'images/gallery/sahasrachandradarshanam/1.jpg',
+                'images/gallery/sahasrachandradarshanam/2.jpg',
+                'images/gallery/sahasrachandradarshanam/3.jpg',
+                'images/gallery/sahasrachandradarshanam/4.jpg',
+                'images/gallery/sahasrachandradarshanam/5.jpg',
+                'images/gallery/sahasrachandradarshanam/6.jpg',
+                'images/gallery/sahasrachandradarshanam/7.jpg',
+                'images/gallery/sahasrachandradarshanam/8.jpg',
+                'images/gallery/sahasrachandradarshanam/9.jpg',
+                'images/gallery/sahasrachandradarshanam/10.jpg',
+                'images/gallery/sahasrachandradarshanam/11.jpg',
+                'images/gallery/sahasrachandradarshanam/12.jpg'
+            ],
+            'svc.kanakabhishekam': [
+                'images/gallery/kanakabhishekam/1.jpg',
+                'images/gallery/kanakabhishekam/2.jpg',
+                'images/gallery/kanakabhishekam/3.jpg',
+                'images/gallery/kanakabhishekam/4.jpg',
+                'images/gallery/kanakabhishekam/5.jpg'
+            ],
+            'svc.navagrahahomam': [
+                'images/gallery/navagrahahomam/1.jpg',
+                'images/gallery/navagrahahomam/2.jpg',
+                'images/gallery/navagrahahomam/3.jpg',
+                'images/gallery/navagrahahomam/4.jpg',
+                'images/gallery/navagrahahomam/5.jpg',
+                'images/gallery/navagrahahomam/6.jpg'
+            ],
+            'svc.ganapatihomam': [
+                'images/gallery/ganapatihomam/1.jpg',
+                'images/gallery/ganapatihomam/2.jpg',
+                'images/gallery/ganapatihomam/3.jpg',
+                'images/gallery/ganapatihomam/4.jpg',
+                'images/gallery/ganapatihomam/5.jpg',
+                'images/gallery/ganapatihomam/6.jpg',
+                'images/gallery/ganapatihomam/7.jpg'
+            ],
+            'svc.mrityunjayahomam': [
+                'images/gallery/mrityunjayahomam/1.jpg',
+                'images/gallery/mrityunjayahomam/2.jpg',
+                'images/gallery/mrityunjayahomam/3.jpg',
+                'images/gallery/mrityunjayahomam/4.jpg',
+                'images/gallery/mrityunjayahomam/5.jpg',
+                'images/gallery/mrityunjayahomam/6.jpg',
+                'images/gallery/mrityunjayahomam/7.jpg'
+            ],
+            'svc.satyanarayanavratam': [
+                'images/gallery/satyanarayanavratam/1.jpg',
+                'images/gallery/satyanarayanavratam/2.jpg',
+                'images/gallery/satyanarayanavratam/3.jpg',
+                'images/gallery/satyanarayanavratam/4.jpg',
+                'images/gallery/satyanarayanavratam/5.jpg',
+                'images/gallery/satyanarayanavratam/6.jpg'
+            ],
+            'svc.varalakshmipooja': [
+                'images/gallery/varalakshmipooja/1.jpg',
+                'images/gallery/varalakshmipooja/2.jpg',
+                'images/gallery/varalakshmipooja/3.jpg',
+                'images/gallery/varalakshmipooja/4.jpg',
+                'images/gallery/varalakshmipooja/5.jpg',
+                'images/gallery/varalakshmipooja/6.jpg',
+                'images/gallery/varalakshmipooja/7.jpg'
+            ]
+        };
+
+        let galleryPhotos = [];
+        let galleryIndex = 0;
+        let galleryServiceName = '';
+
+        function renderGalleryPhoto() {
+            document.getElementById('galleryModalTitle').textContent = galleryServiceName;
+            const img = document.getElementById('galleryModalImg');
+            img.src = galleryPhotos[galleryIndex];
+            img.alt = galleryServiceName;
+            img.style.animation = 'none';
+            void img.offsetWidth;
+            img.style.animation = '';
+            document.getElementById('galleryCounter').textContent = (galleryIndex + 1) + ' / ' + galleryPhotos.length;
+        }
+
+        function openServiceGallery(svcKey, serviceName) {
+            galleryPhotos = SERVICE_GALLERIES[svcKey];
+            galleryIndex = 0;
+            galleryServiceName = serviceName;
+            renderGalleryPhoto();
+            document.getElementById('galleryModalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeServiceGallery() {
+            document.getElementById('galleryModalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function galleryNext() {
+            galleryIndex = (galleryIndex + 1) % galleryPhotos.length;
+            renderGalleryPhoto();
+        }
+
+        function galleryPrev() {
+            galleryIndex = (galleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+            renderGalleryPhoto();
+        }
+
+        function galleryBookNow() {
+            closeServiceGallery();
+            bookService(galleryServiceName);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('galleryModalOverlay').classList.contains('active')) return;
+            if (e.key === 'Escape') closeServiceGallery();
+            if (e.key === 'ArrowRight') galleryNext();
+            if (e.key === 'ArrowLeft') galleryPrev();
+        });
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            const titleEl = card.querySelector('h3');
+            const svcKey = titleEl ? titleEl.getAttribute('data-i18n') : null;
+            if (svcKey && SERVICE_GALLERIES[svcKey]) {
+                card.classList.add('has-gallery');
+            }
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h3');
+                const name = title ? title.textContent.trim() : '';
+                if (svcKey && SERVICE_GALLERIES[svcKey]) {
+                    openServiceGallery(svcKey, name);
+                } else {
+                    bookService(name);
+                }
+            });
+        });
+
+        // Scroll reveal animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Navbar scroll shadow
+        const navbarEl = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbarEl.classList.add('scrolled');
+            } else {
+                navbarEl.classList.remove('scrolled');
+            }
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        // Language handling
+        function applyLanguage(lang) {
+            const dict = (window.translations && window.translations[lang]) || (window.translations && window.translations.en) || {};
+            const enDict = (window.translations && window.translations.en) || {};
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const val = dict[key] !== undefined ? dict[key] : (enDict[key] !== undefined ? enDict[key] : '');
+                if (el.hasAttribute('data-i18n-html')) {
+                    el.innerHTML = val;
+                } else {
+                    el.textContent = val;
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                const val = dict[key] !== undefined ? dict[key] : (enDict[key] !== undefined ? enDict[key] : '');
+                el.setAttribute('placeholder', val);
+            });
+            document.documentElement.lang = lang;
+            document.title = dict['meta.title'] || enDict['meta.title'] || document.title;
+            localStorage.setItem('purohitLang', lang);
+            const sel = document.getElementById('langSelect');
+            if (sel) sel.value = lang;
+        }
+
+        function changeLanguage(lang) {
+            applyLanguage(lang);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('purohitLang') || 'en';
+            applyLanguage(saved);
+        });
+    </script>
+</body>
+</html>
